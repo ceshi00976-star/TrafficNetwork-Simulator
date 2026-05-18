@@ -86,6 +86,12 @@ void myWidget::paintEvent(QPaintEvent *event) {
     int pointSize;
     painter.begin(this);
 
+
+    // 开启抗锯齿，让点和线变得极其平滑圆润！
+    painter.setRenderHint(QPainter::Antialiasing, true);
+
+    // ... 下面的代码保持不变 ...
+
     const qreal minScaleFactor = 1;
     const qreal maxScaleFactor = 12.0;
     scaleFactor = qMin(qMax(scaleFactor, minScaleFactor), maxScaleFactor);
@@ -223,15 +229,20 @@ void myWidget::mousePressEvent(QMouseEvent *event) {
 
         if (!firstPointSet) {
             firstPointSet = true;
-            firstpointindex = findNearestPoint(firstPoint, engine->Mypoints); // 从引擎拿数据
+            firstpointindex = findNearestPoint(firstPoint, engine->Mypoints);
             qDebug() << "First point set at:" << engine->Mypoints[firstpointindex].p;
         } else {
             secondpointindex = findNearestPoint(secondPoint, engine->Mypoints);
             qDebug() << "Second point set at:" << engine->Mypoints[secondpointindex].p;
             firstPointSet = false;
         }
+
+        // 【关键修复 1】：数据更新完后，强制通知界面立刻重新画图！
+        update();
     }
-    QWidget::mouseReleaseEvent(event);
+
+    // 【关键修复 2】：顺便修复了原代码里的一个小笔误 (把 Release 改回了 Press)
+    QWidget::mousePressEvent(event);
 }
 
 // ==========================================
