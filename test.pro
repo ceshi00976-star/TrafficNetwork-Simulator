@@ -9,17 +9,17 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
-    Function.cpp \
     main.cpp \
     myedge.cpp \
     mypoint.cpp \
-    mywidget.cpp
+    mywidget.cpp \
+    trafficengine.cpp
 
 HEADERS += \
-    Function.h \
     myedge.h \
     mypoint.h \
-    mywidget.h
+    mywidget.h \
+    trafficengine.h
 
 FORMS += \
     mywidget.ui
